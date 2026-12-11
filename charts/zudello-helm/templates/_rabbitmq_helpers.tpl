@@ -28,6 +28,7 @@ Full config for example:
     "configure" ""
     "deliveryLimit" 1000
     "messageTtl" 60
+    "deadLetterQueue" "ingestion-dead-letter"
 }} 
 
 A secret named _<username>-user-credentials_ (eg: ingestion-user-credentials) will be 
@@ -57,6 +58,9 @@ deliveryLimit: Optional, the maximum number of retries that are allowed for a me
 messageTtl: Optional, the time-to-live (TTL) for messages in the queue, in seconds. 
     Defaults to RabbitMQ internal default (infinite TTL). This is implemented as a 
     dedicated policy for the queue.
+deadLetterExchange: Optional, the exchange dead-lettered messages are sent to (also used as
+    the dead-letter routing key). Defaults to "dead-letter" (the shared, pre-existing
+    dead-letter exchange).
 
 The produced secret will have the following keys (note values are lowercase 
 for compatibility with the rabbitmq messaging-topology-operator):
@@ -105,6 +109,7 @@ A liveness probe should also be created with:
 {{ $host := "rabbit.rabbitmq.svc.cluster.local" }}
 {{ $port := "5672" }}
 {{ $secretName := printf "%s-user-credentials" $username }}
+{{ $deadLetterExchange := (default "dead-letter" .deadLetterExchange) }}
 {{- $rabbitPassword := (lookup "v1" "Secret" .namespace $secretName ) }}
 # Start zudello.createQueueAndUser template
 {{ if not $rabbitPassword }}
@@ -307,8 +312,8 @@ spec:
     {{- if $deliveryLimit }}
     "delivery-limit": {{ $deliveryLimit }}
     {{- end }}
-    "dead-letter-exchange": "dead-letter"
-    "dead-letter-routing-key": "dead-letter"
+    "dead-letter-exchange": "{{ $deadLetterExchange }}"
+    "dead-letter-routing-key": "{{ $deadLetterExchange }}"
   priority: 100
   rabbitmqClusterReference:
     name: rabbit
