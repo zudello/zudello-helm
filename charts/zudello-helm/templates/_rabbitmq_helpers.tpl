@@ -28,7 +28,7 @@ Full config for example:
     "configure" ""
     "deliveryLimit" 1000
     "messageTtl" 60
-    "deadLetterQueue" "ingestion-dead-letter"
+    "deadLetterExchange" "ingestion-dead-letter"
 }} 
 
 A secret named _<username>-user-credentials_ (eg: ingestion-user-credentials) will be 
