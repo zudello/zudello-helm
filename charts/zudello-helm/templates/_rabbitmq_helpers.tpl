@@ -60,7 +60,7 @@ messageTtl: Optional, the time-to-live (TTL) for messages in the queue, in secon
     dedicated policy for the queue.
 deadLetterExchange: Optional, the exchange dead-lettered messages are sent to (also used as
     the dead-letter routing key). Defaults to "dead-letter" (the shared, pre-existing
-    dead-letter exchange).
+    dead-letter exchange). IMPORTANT: deliveryLimit must be set for dead-lettering to work.
 
 The produced secret will have the following keys (note values are lowercase 
 for compatibility with the rabbitmq messaging-topology-operator):
