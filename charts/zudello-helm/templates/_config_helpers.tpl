@@ -34,6 +34,8 @@ It does this by extracting the phase from .Values.clusterName
 {{- $clusterName := .Values.clusterName -}}
 {{- if hasSuffix "-global" $clusterName -}}
     {{- $clusterName = trimSuffix "-global" $clusterName -}}
+{{- else if hasSuffix "-trust" $clusterName -}}
+    {{- $clusterName = trimSuffix "-trust" $clusterName -}}
 {{- end -}}
 {{- if hasSuffix "-dev" $clusterName -}}
     dev
