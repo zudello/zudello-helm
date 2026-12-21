@@ -3,6 +3,16 @@ entries:
   zudello-helm:
   - apiVersion: v2
     appVersion: 1.0.0
+    created: "2026-12-21T00:36:16.131737188Z"
+    description: Zudello shared helm templates
+    digest: e72e7b63c72e6600a6c7accc55f351d827bcb59e021c73536734c1ad45f7cd87
+    name: zudello-helm
+    type: library
+    urls:
+    - https://github.com/zudello/zudello-helm/releases/download/zudello-helm-6.43.0/zudello-helm-6.43.0.tgz
+    version: 6.43.0
+  - apiVersion: v2
+    appVersion: 1.0.0
     created: "2026-12-11T06:31:53.590152934Z"
     description: Zudello shared helm templates
     digest: e99d715ebb34a0e0c18839022fc53edd5ddafc03488e7aa236508a4f122dfe71
@@ -811,4 +821,4 @@ entries:
     urls:
     - https://github.com/zudello/zudello-helm/releases/download/zudello-helm-3.0.1/zudello-helm-3.0.1.tgz
     version: 3.0.1
-generated: "2026-12-11T06:31:53.590337372Z"
+generated: "2026-12-21T00:36:16.132029159Z"
